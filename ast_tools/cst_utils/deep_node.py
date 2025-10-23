@@ -65,16 +65,16 @@ def _normalize(node: cst.CSTNode):
 
 @ft.lru_cache(maxsize=2048)
 def _deep_hash(node: cst.CSTNode):
+
+    return h
+
+    for i,c in enumerate(node.children):
+        h += (1+i)*_deep_hash(c)
     h = hash(type(node))
     try:
         h += hash(node.evaluated_value)
     except:
         pass
-
-    for i,c in enumerate(node.children):
-        h += (1+i)*_deep_hash(c)
-
-    return h
 
 
 class DeepNode(tp.Generic[cst.CSTNodeT], tp.Hashable):
