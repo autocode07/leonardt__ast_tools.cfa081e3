@@ -6,10 +6,6 @@ class AlwaysReturnsProvider(cst.BatchableMetadataProvider[bool]):
     def _visit_simple_block(self,
             node: tp.Union[cst.SimpleStatementLine, cst.SimpleStatementSuite]
             ) -> tp.Optional[bool]:
-        for child in node.body:
-            if isinstance(child, cst.Return):
-                self.set_metadata(node, True)
-                return False
         self.set_metadata(node, False)
         return False
 
